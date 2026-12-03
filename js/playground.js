@@ -34,3 +34,46 @@ const isPass = (pct) => pct >= 50;
 show("A1 percent(42, 50)", percent(42, 50));
 show("A2 letter(84)", letter(84));
 show("A3 isPass(49)", isPass(49));
+// ---------- B. Default and rest parameters ----------
+
+function describe(course, type = "Quiz", ...notes) {
+  const extra = notes.length > 0 ? " (" + notes.join(", ") + ")" : "";
+  return `${course} ${type}${extra}`;
+}
+
+function sumAll(...numbers) {
+  let total = 0;
+  for (const n of numbers) total += n;
+  return total;
+}
+
+// Testing
+show("B1", describe("CIT331"));
+show("B2", describe("CIT331", "Midterm"));
+show("B3", describe("CIT331", "Lab", "late", "bonus"));
+show("B4", sumAll(10, 20, 30));
+// ---------- C. Closures and function factories ----------
+
+function makeCounter(start = 0) {
+  let count = start;
+  return () => ++count;
+}
+
+const nextId = makeCounter(100);
+
+show("C1", nextId());
+show("C2", nextId());
+
+const other = makeCounter();
+
+show("C3", other());
+
+function passMark(mark) {
+  return (pct) => pct >= mark;
+}
+
+const passUni = passMark(50);
+const passHonours = passMark(80);
+
+show("C4", passUni(65));
+show("C5", passHonours(65));
