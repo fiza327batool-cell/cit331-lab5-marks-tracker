@@ -1,3 +1,4 @@
+
 // playground.js: practice functions and objects.
 
 const out = document.querySelector("#out");

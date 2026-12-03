@@ -10,3 +10,9 @@
 | Order of D1 to D5 | D1, D2, D3, D5, D4 | D1, D2, D3, D5, D4 |
 
 Each call of makeCounter() creates its own private count variable.
+## Hoisting
+
+- percent(1, 2): 50
+- isPass(60): ReferenceError - Cannot access 'isPass' before initialization.
+
+Function declarations can be called before their written position, but const arrow functions cannot.
