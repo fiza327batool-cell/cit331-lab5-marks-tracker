@@ -143,3 +143,8 @@ show("G2", record.obtained + " vs " + copy.obtained);
 const same = record;
 same.obtained = 1;
 show("G3", record.obtained);
+// ---------- H. Optional chaining and ?? ----------
+show("H1", record.meta?.room);
+show("H2", record.owner?.name);
+show("H3", 0 || "default");
+show("H4", 0 ?? "default");
