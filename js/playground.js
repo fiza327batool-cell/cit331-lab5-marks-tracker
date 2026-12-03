@@ -77,3 +77,16 @@ const passHonours = passMark(80);
 
 show("C4", passUni(65));
 show("C5", passHonours(65));
+// ---------- D. Callbacks and timers ----------
+
+function repeat(times, action) {
+  for (let i = 0; i < times; i++) {
+    action(i);
+  }
+}
+
+repeat(3, (i) => show("D" + (i + 1), "round " + i));
+
+setTimeout(() => show("D4", "this runs later"), 1000);
+
+show("D5", "this runs first");
