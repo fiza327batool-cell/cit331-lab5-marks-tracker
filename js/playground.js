@@ -110,3 +110,26 @@ repeat(3, (i) => show("D" + (i + 1), "round " + i));
 setTimeout(() => show("D4", "this runs later"), 1000);
 
 show("D5", "this runs first");
+// ---------- F. Methods and this ----------
+const student = {
+  name: "Ayesha",
+  marks: [],
+  addMark(mark) {
+    this.marks.push(mark);
+    return this;
+  },
+  average() {
+    let sum = 0;
+    for (const m of this.marks) sum += m;
+    return sum / this.marks.length;
+  },
+};
+
+student.addMark(80).addMark(90);
+show("F1", student.average());
+
+const broken = {
+  label: "arrow",
+  read: () => this.label,
+};
+show("F2", broken.read());

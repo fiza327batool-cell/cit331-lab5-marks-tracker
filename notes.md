@@ -16,3 +16,4 @@ Each call of makeCounter() creates its own private count variable.
 - isPass(60): ReferenceError - Cannot access 'isPass' before initialization.
 
 Function declarations can be called before their written position, but const arrow functions cannot.
+## this An arrow function does not have its own this, so read should be written as a regular object method to access the object's label.
