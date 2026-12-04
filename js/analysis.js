@@ -76,3 +76,17 @@ const quizTotal = sampleData
   .reduce((sum, n) => sum + n, 0);
 
 show("P2 quiz marks obtained", quizTotal);
+// ---------- Q. Group by course with reduce ----------
+const groups = sampleData.reduce((result, r) => {
+  if (!result[r.course]) result[r.course] = [];
+  result[r.course].push(r);
+  return result;
+}, {});
+
+for (const [courseCode, list] of Object.entries(groups)) {
+  const avg = list.reduce((sum, r) => sum + pct(r), 0) / list.length;
+  show("Q " + courseCode, `${list.length} records, average ${Math.round(avg)}%`);
+}
+
+const courses = [...new Set(sampleData.map(r => r.course))];
+show("Q4 unique courses", courses);
