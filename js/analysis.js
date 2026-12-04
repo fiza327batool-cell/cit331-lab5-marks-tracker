@@ -29,3 +29,12 @@ show("L3 CIT331 count", cit.length);
 
 const afterRemove = sampleData.filter(r => r.id !== 4);
 show("L4 after removing id 4", afterRemove.length);
+// ---------- M. reduce: combine into one value ----------
+const totalObtained = sampleData.reduce((sum, r) => sum + r.obtained, 0);
+const totalPossible = sampleData.reduce((sum, r) => sum + r.total, 0);
+
+show("M1 obtained / possible", totalObtained + " / " + totalPossible);
+show("M2 weighted percentage", Math.round((totalObtained / totalPossible) * 100));
+
+const best = sampleData.reduce((top, r) => (pct(r) > pct(top) ? r : top), sampleData[0]);
+show("M3 best record", `${best.course} ${best.type} ${pct(best)}%`);
