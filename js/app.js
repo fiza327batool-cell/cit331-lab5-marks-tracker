@@ -34,3 +34,86 @@ function visibleRecords() {
 
   return list.sort(sorters[view.sort]);
 }
+// ---------- Drawing the page from the data ----------
+
+function makeCell(text) {
+  const td = document.createElement("td");
+  td.textContent = text;
+  return td;
+}
+function renderRow(record) {
+  const pct = percent(record.obtained, record.total);
+
+  const gradeCell = document.createElement("td");
+  const badge = document.createElement("span");
+
+  badge.className = "badge";
+  badge.dataset.grade = letterGrade(pct);
+  badge.textContent = letterGrade(pct);
+
+  gradeCell.append(badge);
+
+  const actionCell = document.createElement("td");
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "remove";
+  button.dataset.id = record.id;
+  button.textContent = "Remove";
+  button.setAttribute("aria-label", `Remove ${record.course} ${record.type}`);
+
+  actionCell.append(button);
+
+  const tr = document.createElement("tr");
+
+  tr.append(
+    makeCell(record.course),
+    makeCell(record.type),
+    makeCell(`${record.obtained}/${record.total}`),
+    makeCell(pct.toFixed(1) + "%"),
+    gradeCell,
+    makeCell(record.date),
+    actionCell
+  );
+
+  return tr;
+}
+function renderStats(list) {
+  const s = summarise(list);
+
+  document.querySelector("#stat-count").textContent = s.count;
+  document.querySelector("#stat-average").textContent = s.average.toFixed(1) + "%";
+  document.querySelector("#stat-best").textContent = s.best.toFixed(1) + "%";
+  document.querySelector("#stat-passed").textContent = s.passed;
+}
+function renderCourseOptions() {
+  const courses = [...new Set(records.map(r => r.course))].sort();
+
+  if (view.course !== "all" && !courses.includes(view.course)) {
+    view.course = "all";
+  }
+
+  courseSelect.innerHTML = '<option value="all">All courses</option>';
+
+  courses.forEach(code => {
+    const option = document.createElement("option");
+    option.value = code;
+    option.textContent = code;
+    courseSelect.append(option);
+  });
+
+  courseSelect.value = view.course;
+}
+function render() {
+  renderCourseOptions();
+
+  const list = visibleRecords();
+
+  body.innerHTML = "";
+
+  list.forEach(r => body.append(renderRow(r)));
+
+  emptyMessage.hidden = list.length > 0;
+
+  renderStats(list);
+}
