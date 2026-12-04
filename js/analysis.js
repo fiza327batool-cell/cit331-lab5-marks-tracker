@@ -19,3 +19,13 @@ show("K1 percentages", percentages);
 
 const labels = sampleData.map(r => `${r.course} ${r.type}`);
 show("K2 first three labels", labels.slice(0, 3));
+// ---------- L. filter: keep some records ----------
+const failing = sampleData.filter(r => pct(r) < 50);
+show("L1 failing count", failing.length);
+show("L2 failing labels", failing.map(r => `${r.course} ${r.type}`));
+
+const cit = sampleData.filter(r => r.course === "CIT331");
+show("L3 CIT331 count", cit.length);
+
+const afterRemove = sampleData.filter(r => r.id !== 4);
+show("L4 after removing id 4", afterRemove.length);
