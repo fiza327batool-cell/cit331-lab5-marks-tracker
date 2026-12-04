@@ -148,3 +148,20 @@ show("H1", record.meta?.room);
 show("H2", record.owner?.name);
 show("H3", 0 || "default");
 show("H4", 0 ?? "default");
+// ---------- I. JSON ----------
+const text = JSON.stringify(record);
+show("I1", text);
+
+const back = JSON.parse(text);
+show("I2", back.course);
+
+try {
+  JSON.parse("{'bad': 1}");
+} catch (error) {
+  show("I3", error.name);
+}
+
+const prices = { tea: 120, coffee: 250 };
+for (const [item, price] of Object.entries(prices)) {
+  show("I4 " + item, price);
+}
