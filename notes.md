@@ -38,3 +38,7 @@ It produced a `SyntaxError` because valid JSON requires double quotes.
 **5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?**
 
 `JSON.stringify()` converts an object into text so it can be stored in localStorage. `JSON.parse()` converts that text back into an object when we retrieve it.
+
+## Sorting (Task 4)
+
+Using [...records] creates a copy of the array, so sort() does not change the original records array.
