@@ -17,3 +17,24 @@ Each call of makeCounter() creates its own private count variable.
 
 Function declarations can be called before their written position, but const arrow functions cannot.
 ## this An arrow function does not have its own this, so read should be written as a regular object method to access the object's label.
+## Objects and JSON (Task 2)
+
+**1. G2 and G3 look similar. Why did only G3 change the original object?**
+
+In G2, the spread operator creates a separate shallow copy of the object, so changing `copy` does not change `record`. In G3, `same` refers to the original object, so changing `same.obtained` also changes `record.obtained`.
+
+**2. Why is F2 undefined, and how would you fix it?**
+
+F2 returns undefined because an arrow function does not have its own `this`. I would fix it by using a regular object method instead of an arrow function.
+
+**3. When is ?? better than || ?**
+
+The `??` operator is better when zero or false are valid values because it only uses the default for null or undefined. The `||` operator also replaces values like zero and false.
+
+**4. Which error name did JSON.parse produce for single-quoted text?**
+
+It produced a `SyntaxError` because valid JSON requires double quotes.
+
+**5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?**
+
+`JSON.stringify()` converts an object into text so it can be stored in localStorage. `JSON.parse()` converts that text back into an object when we retrieve it.
