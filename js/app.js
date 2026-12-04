@@ -117,3 +117,22 @@ function render() {
 
   renderStats(list);
 }
+// ---------- Controls ----------
+
+courseSelect.addEventListener("change", () => {
+  view.course = courseSelect.value;
+  render();
+});
+
+sortSelect.addEventListener("change", () => {
+  view.sort = sortSelect.value;
+  render();
+});
+
+// ===== TASK 5: form code goes below this line =====
+
+
+// ===== TASK 6: storage and data tools go below this line =====
+
+
+render();
