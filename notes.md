@@ -42,3 +42,6 @@ It produced a `SyntaxError` because valid JSON requires double quotes.
 ## Sorting (Task 4)
 
 Using [...records] creates a copy of the array, so sort() does not change the original records array.
+## Validation
+
+The ^ and $ anchors ensure that the entire course code matches the required pattern, rejecting extra characters before or after the code.
