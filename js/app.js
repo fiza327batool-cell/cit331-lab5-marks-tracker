@@ -188,21 +188,7 @@ form.addEventListener("submit", (event) => {
 // ===== TASK 6: storage and data tools go below this line =====
 
 
-<section class="panel" aria-labelledby="data-title">
-  <h2 id="data-title">Backup and restore</h2>
 
-  <div class="actions">
-    <button type="button" class="btn" id="export-json">Export JSON</button>
-    <button type="button" class="btn secondary" id="import-json">Import JSON</button>
-    <button type="button" class="btn secondary" id="reset-sample">Load sample data</button>
-    <button type="button" class="btn danger" id="clear-all">Clear all</button>
-  </div>
-
-  <label for="json-box">JSON data</label>
-  <textarea id="json-box" rows="8" spellcheck="false"></textarea>
-
-  <p id="data-message" role="status"></p>
-</section>
 // ---------- Remove, clear, export and import ----------
 
 body.addEventListener("click", (event) => {
