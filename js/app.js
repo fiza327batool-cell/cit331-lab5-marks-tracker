@@ -6,7 +6,7 @@ const emptyMessage = document.querySelector("#empty-message");
 const courseSelect = document.querySelector("#filter-course");
 const sortSelect = document.querySelector("#sort-by");
 
-let records = [...sampleData];
+let records = loadRecords() ?? [...sampleData];
 
 const view = {
   course: "all",
@@ -130,6 +130,59 @@ sortSelect.addEventListener("change", () => {
 });
 
 // ===== TASK 5: form code goes below this line =====
+// ---------- Form submission and validation ----------
+
+const form = document.querySelector("#record-form");
+const formMessage = document.querySelector("#form-message");
+
+function nextId() {
+  return records.length
+    ? Math.max(...records.map(r => r.id)) + 1
+    : 1;
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  const errors = validateRecord({
+    course: data.course.trim().toUpperCase(),
+    type: data.type,
+    obtained: Number(data.obtained),
+    total: Number(data.total),
+    date: data.date
+  });
+
+  document.querySelectorAll(".error").forEach(el => {
+    el.textContent = "";
+  });
+
+  Object.entries(errors).forEach(([field, message]) => {
+    const errorElement = document.querySelector(`#${field}-error`);
+    if (errorElement) errorElement.textContent = message;
+  });
+
+  if (Object.keys(errors).length > 0) {
+    formMessage.textContent = "Please correct the errors.";
+    return;
+  }
+
+  records.push({
+    id: nextId(),
+    course: data.course.trim().toUpperCase(),
+    type: data.type,
+    obtained: Number(data.obtained),
+    total: Number(data.total),
+    date: data.date
+  });
+
+  saveRecords(records);
+
+  form.reset();
+  formMessage.textContent = "Record added successfully.";
+  render();
+});
 
 
 // ===== TASK 6: storage and data tools go below this line =====
