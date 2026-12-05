@@ -45,3 +45,11 @@ Using [...records] creates a copy of the array, so sort() does not change the or
 ## Validation
 
 The ^ and $ anchors ensure that the entire course code matches the required pattern, rejecting extra characters before or after the code.
+
+## Storage and security
+
+1. The hostile record did not appear because loadRecords filters out records that fail validation.
+
+2. The two defences were validating data when loading and using textContent instead of innerHTML.
+
+3. Client-side validation alone is not enough because users can bypass it or modify requests, so data must also be validated on the server.
