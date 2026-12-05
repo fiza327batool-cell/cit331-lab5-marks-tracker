@@ -53,3 +53,18 @@ The ^ and $ anchors ensure that the entire course code matches the required patt
 2. The two defences were validating data when loading and using textContent instead of innerHTML.
 
 3. Client-side validation alone is not enough because users can bypass it or modify requests, so data must also be validated on the server.
+
+## Bug log (Task 7)
+
+| # | Symptom (what I saw) | Cause | Fix |
+|---|----------------------|-------|-----|
+| 1 | double returned undefined | Missing return | Added return |
+| 2 | Numbers sorted incorrectly | Default string sorting | Used a-b comparison |
+| 3 | 50% showed fail | Used > instead of >= | Changed to >= |
+| 4 | Total returned NaN | Loop ran one extra time | Changed <= to < |
+| 5 | Empty array caused error | Reduce had no initial value | Added empty check and initial value |
+| 6 | Wrong items remained | Used assignment instead of comparison | Used !== |
+| 7 | Function returned undefined | Used forEach instead of map | Used map |
+| 8 | Original object changed | Copy referenced original object | Used spread operator |
+| 9 | Invalid JSON caused error | No error handling | Added try/catch |
+| 10 | CIT3315 was accepted | Regex had no boundaries | Added ^ and $ |
